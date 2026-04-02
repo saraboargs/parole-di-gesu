@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cerca cosa ha detto Gesù su qualsiasi argomento. Citazioni precise dai Vangeli, Atti degli Apostoli e Apocalisse con traduzione CEI.">
+    <title>Parole di Gesù — Ricerca Biblica</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- ═══ Header ═══ -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="logo" id="logo">
+                <div class="logo-icon">
+                    <i data-lucide="book-open" class="logo-lucide"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Parole di Gesù</h1>
+                    <p class="logo-subtitle">Ricerca nei Vangeli, Atti e Apocalisse</p>
+                </div>
+            </div>
+            <button class="history-toggle" id="history-toggle" aria-label="Mostra storico ricerche">
+                <i data-lucide="history"></i>
+                <span class="history-badge" id="history-badge" style="display: none;">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══ Main Content ═══ -->
+    <main class="main" id="main">
+        <!-- Hero Search Section -->
+        <section class="hero" id="hero-section">
+            <div class="hero-decoration">
+                <div class="hero-glow"></div>
+            </div>
+            <div class="hero-content">
+                <h2 class="hero-title">
+                    Cosa ha detto <span class="highlight">Gesù</span> su...
+                </h2>
+                <p class="hero-description">
+                    Inserisci un argomento e scopri le parole di Gesù Cristo con citazioni precise dal Nuovo Testamento
+                </p>
+                
+                <!-- Search Box -->
+                <form class="search-form" id="search-form">
+                    <div class="search-input-wrapper" id="search-input-wrapper">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            class="search-input"
+                            placeholder="es. amore, perdono, preghiera, fede..."
+                            autocomplete="off"
+                            maxlength="200"
+                            required
+                        >
+                        <button type="submit" class="search-button" id="search-button">
+                            <span class="search-button-text">Cerca</span>
+                            <i data-lucide="arrow-right" class="search-button-icon"></i>
+                        </button>
+                    </div>
+                    <!-- Suggested Topics -->
+                    <div class="suggestions" id="suggestions">
+                        <span class="suggestion-label">Suggerimenti:</span>
+                        <button type="button" class="suggestion-chip" data-topic="amore">amore</button>
+                        <button type="button" class="suggestion-chip" data-topic="perdono">perdono</button>
+                        <button type="button" class="suggestion-chip" data-topic="fede">fede</button>
+                        <button type="button" class="suggestion-chip" data-topic="preghiera">preghiera</button>
+                        <button type="button" class="suggestion-chip" data-topic="umiltà">umiltà</button>
+                        <button type="button" class="suggestion-chip" data-topic="giudizio">giudizio</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <section class="loading-section" id="loading-section" style="display: none;">
+            <div class="loading-container">
+                <div class="loading-spinner">
+                    <div class="spinner-ring"></div>
+                    <i data-lucide="book-open" class="spinner-icon"></i>
+                </div>
+                <p class="loading-text">Cercando nei testi sacri...</p>
+                <p class="loading-subtext">Analisi dei Vangeli, Atti e Apocalisse in corso</p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="results-section" style="display: none;">
+            <div class="results-header" id="results-header">
+                <div class="results-header-left">
+                    <button class="back-button" id="back-button" aria-label="Torna alla ricerca">
+                        <i data-lucide="arrow-left"></i>
+                    </button>
+                    <div>
+                        <h2 class="results-title" id="results-title"></h2>
+                        <p class="results-count" id="results-count"></p>
+                    </div>
+                </div>
+                <div class="results-actions">
+                    <button class="action-button" id="share-button" aria-label="Condividi risultati">
+                        <i data-lucide="share-2"></i>
+                        <span>Condividi</span>
+                    </button>
+                    <button class="action-button" id="copy-button" aria-label="Copia risultati">
+                        <i data-lucide="copy"></i>
+                        <span>Copia</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Summary Card -->
+            <div class="summary-card" id="summary-card">
+                <div class="summary-icon">
+                    <i data-lucide="sparkles"></i>
+                </div>
+                <p class="summary-text" id="summary-text"></p>
+            </div>
+
+            <!-- Citation Cards -->
+            <div class="citations-grid" id="citations-grid">
+                <!-- Cards populated by JS -->
+            </div>
+
+            <!-- No Results -->
+            <div class="no-results" id="no-results" style="display: none;">
+                <div class="no-results-icon">
+                    <i data-lucide="search-x"></i>
+                </div>
+                <h3>Nessuna citazione diretta trovata</h3>
+                <p id="no-results-text"></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══ History Sidebar ═══ -->
+    <aside class="history-sidebar" id="history-sidebar">
+        <div class="sidebar-header">
+            <h3>
+                <i data-lucide="history"></i>
+                Ricerche recenti
+            </h3>
+            <button class="sidebar-close" id="sidebar-close" aria-label="Chiudi storico">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="sidebar-content" id="sidebar-content">
+            <!-- History items populated by JS -->
+            <div class="sidebar-empty" id="sidebar-empty">
+                <i data-lucide="inbox"></i>
+                <p>Nessuna ricerca salvata</p>
+            </div>
+        </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- ═══ Toast Notification ═══ -->
+    <div class="toast" id="toast">
+        <i data-lucide="check-circle" class="toast-icon"></i>
+        <span class="toast-message" id="toast-message"></span>
+    </div>
+
+    <!-- ═══ Footer ═══ -->
+    <footer class="footer" id="footer">
+        <p>Citazioni dalla traduzione <strong>CEI</strong> — Conferenza Episcopale Italiana</p>
+        <p class="footer-sub">Fonti: Vangeli · Atti degli Apostoli · Apocalisse</p>
+    </footer>
+
+    <!-- App Script -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
